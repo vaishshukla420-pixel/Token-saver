@@ -28,7 +28,7 @@ stdlib — no dependencies to install).
 |---|---|---|
 | **Bash guard** | PreToolUse hook | Denies context-flooding commands (`cat` file dumps, unbounded `grep -r`, `git log -p`, bare `pytest`/`npm test`, `find /`, `tree`, `npm ls`) with a corrective reason the model acts on immediately. Escape hatch: append `# token-ok`. |
 | **Session primer** | SessionStart hook | Injects ~200 tokens of efficiency policy once per session — the highest-leverage tokens in the plugin. Also points new sessions at a handoff file if one exists. |
-| **Output watcher** | PostToolUse hook | If a tool result >~25k tokens lands in context, injects a one-time corrective note (max 2× per session) so the model changes strategy. |
+| **Output watcher** | PostToolUse hook | If a tool result >~25k tokens lands in context, injects a one-time corrective note (max 2× per session) so the model changes strategy. Also watches total context size: when it crosses ~110k tokens, it automatically instructs the model to write a handoff and recommend `/clear` at the next task boundary. |
 | **`scout` agent** | Haiku subagent | Codebase exploration/search in a disposable context. Returns `file:line` references, never file dumps. |
 | **`digest` agent** | Haiku subagent | Distills big files, logs, diffs, and data files into a compact brief. |
 | **`checker` agent** | Haiku subagent | Runs tests/builds/linters, returns pass/fail + failures only — verbose output never touches your context. |
@@ -84,9 +84,11 @@ Project `.claude/token-saver.json` overrides global `~/.claude/token-saver.json`
 
 ```json
 {
-  "guard": "strict",        // strict | warn | off
-  "primer": true,           // SessionStart policy injection
-  "output_watch": true      // PostToolUse oversized-result notes
+  "guard": "strict",             // strict | warn | off
+  "primer": true,                // SessionStart policy injection
+  "output_watch": true,          // PostToolUse oversized-result notes
+  "context_nudge": true,         // auto handoff-and-/clear advice when context fills
+  "context_nudge_tokens": 110000 // threshold for the nudge
 }
 ```
 
