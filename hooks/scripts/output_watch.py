@@ -68,10 +68,11 @@ def context_nudge(data, cfg):
         f.write(str(ctx))
     return ("[token-saver] Main context has crossed ~%dk tokens; from here every "
             "turn gets pricier and attention quality degrades. At the next natural "
-            "task boundary: (1) write a compact .claude/HANDOFF.md per the "
-            "token-saver:handoff skill, (2) tell the user it's saved and recommend "
-            "running /clear — the next session resumes from the handoff "
-            "automatically." % (ctx // 1000))
+            "task boundary: (1) move durable facts learned this session into "
+            ".claude/memory/ (token-saver:memory skill), (2) write a compact "
+            ".claude/HANDOFF.md per the token-saver:handoff skill, (3) tell the "
+            "user it's saved and recommend running /clear — the next session "
+            "resumes from the handoff automatically." % (ctx // 1000))
 
 
 def main():

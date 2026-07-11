@@ -12,13 +12,17 @@ costs a summarization pass and invalidates the prompt cache mid-task).
 
 ## Procedure
 
-1. Write `.claude/HANDOFF.md` (create the directory if needed) using the
+1. First, move any DURABLE facts learned this session (gotchas, decisions +
+   why, working commands) into `.claude/memory/` per the token-saver:memory
+   skill — the handoff holds only *task state*, memory holds *project
+   knowledge*. Don't duplicate between them.
+2. Write `.claude/HANDOFF.md` (create the directory if needed) using the
    template below. Be ruthless: facts the next session cannot cheaply
    rediscover, nothing else. Target under 60 lines.
-2. Confirm to the user: handoff saved — you can `/clear` (or start a new
+3. Confirm to the user: handoff saved — you can `/clear` (or start a new
    session) and I'll pick up from the handoff. The token-saver session hook
    automatically tells the next session to read it.
-3. In a fresh session where `.claude/HANDOFF.md` exists: read it FIRST,
+4. In a fresh session where `.claude/HANDOFF.md` exists: read it FIRST,
    verify only what it flags as unverified, and delete or update the file
    once its contents are absorbed or stale.
 

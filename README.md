@@ -35,6 +35,7 @@ stdlib — no dependencies to install).
 | **`/token-saver:audit`** | Skill | Parses your real session transcript: per-model usage, cache-aware cost estimate, heaviest context consumers, waste flags, prioritized recommendations. |
 | **`/token-saver:token-discipline`** | Skill | The full efficiency playbook, loaded on demand (progressive disclosure — costs nothing until used). |
 | **`/token-saver:handoff`** | Skill | Writes a ~300-token state file so you can `/clear` and resume without re-exploration or auto-compact. |
+| **`/token-saver:memory`** | Skill | Automated, token-budgeted project memory: durable facts are captured as one-liners in `.claude/memory/` topic files as Claude learns them; a tiny auto-injected index gives every future session instant recall without loading the files. |
 | **`/token-saver:trim`** | Skill | Audits and slims CLAUDE.md / rules / MCP overhead — the tokens you pay in *every* session. |
 | **`/token-saver:guard`** | Skill | Switch guard mode: `strict` (default) / `warn` / `off` / `status`. |
 | **Statusline** | Optional script | Live `model \| ctx 113k/200k (57%) \| $1.23` meter. Run `/statusline` and point it at `statusline/token_statusline.py`. |
@@ -57,6 +58,26 @@ Typical results depend on your workflow: sessions dominated by exploration,
 logs, and test output see the largest wins (often well over half of context
 growth eliminated); short, surgical sessions see less. The audit tells you
 your real number — run it after a normal day's session.
+
+## Project memory: remember everything, load almost nothing
+
+Memory has a token paradox: always-loaded memory costs tokens in every
+session, but *no* memory costs 10-50k tokens of re-exploration per session.
+Token Saver resolves it with three layers:
+
+1. **Always-on (tiny):** your trimmed CLAUDE.md plus an auto-injected index
+   of `.claude/memory/` — one line per topic file (~20 tokens each), added by
+   the session hook.
+2. **On-demand (the actual memory):** `.claude/memory/architecture.md`,
+   `commands.md`, `gotchas.md`, `decisions.md` — one-line facts with hard
+   budgets (≤50 lines/file). Claude reads a topic file only when the task
+   touches that topic.
+3. **Task state:** `.claude/HANDOFF.md` for resuming work after `/clear`.
+
+Capture is automatic: the session primer instructs Claude to record durable,
+non-obvious facts *at the moment it learns them*, and the handoff/context-full
+flows sweep anything missed. Commit `.claude/memory/` to git and your whole
+team's Claude shares the same project knowledge.
 
 ## Usage
 
@@ -88,7 +109,8 @@ Project `.claude/token-saver.json` overrides global `~/.claude/token-saver.json`
   "primer": true,                // SessionStart policy injection
   "output_watch": true,          // PostToolUse oversized-result notes
   "context_nudge": true,         // auto handoff-and-/clear advice when context fills
-  "context_nudge_tokens": 110000 // threshold for the nudge
+  "context_nudge_tokens": 110000, // threshold for the nudge
+  "memory_index": true           // auto-inject the project-memory recall index
 }
 ```
 
