@@ -60,9 +60,15 @@ def config_base():
 
 
 def project_transcripts(cwd):
-    munged = re.sub(r"[^A-Za-z0-9]", "-", os.path.abspath(cwd))
-    d = os.path.join(config_base(), "projects", munged)
-    files = [f for f in globmod.glob(os.path.join(d, "*.jsonl"))]
+    ap = os.path.abspath(cwd)
+    # Claude Code munges the project path into a directory name; the exact
+    # rule has varied across versions (underscores kept or replaced), so
+    # try both candidates.
+    candidates = {re.sub(r"[^A-Za-z0-9]", "-", ap),
+                  re.sub(r"[^A-Za-z0-9_]", "-", ap)}
+    files = set()
+    for m in candidates:
+        files.update(globmod.glob(os.path.join(config_base(), "projects", m, "*.jsonl")))
     return sorted(files, key=os.path.getmtime, reverse=True)
 
 

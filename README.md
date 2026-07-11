@@ -124,13 +124,14 @@ A token-efficiency plugin must be cheap to carry:
 
 | Item | When paid | Approx. cost |
 |---|---|---|
-| Session primer | once per session | ~200 tokens |
-| Skill + agent descriptions | once per session | ~250 tokens |
-| Output-watcher notes | max 2× per session, only after a >25k-token result | ~60 tokens each |
+| Session primer | once per session | ~250 tokens |
+| Skill + agent descriptions | once per session | ~300 tokens |
+| Project-memory recall index | once per session, only if memory exists | ~20 tokens per topic file |
+| Output-watcher / context-nudge notes | max 3× per session, only on evidence of waste | ~60 tokens each |
 | Guard denials | only when a wasteful command was attempted | ~50 tokens, replacing a result that would have cost thousands |
 
-Total steady-state overhead: **under ~500 tokens per session**, typically
-repaid by the first prevented `cat` of a large file.
+Total steady-state overhead: **~600 tokens per session**, typically repaid
+by the first prevented `cat` of a large file.
 
 ## FAQ
 

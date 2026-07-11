@@ -44,7 +44,7 @@ def load_config(cwd):
 # Reasons are written FOR THE MODEL: say what to do instead, tersely.
 
 def _no_head_or_limit(cmd):
-    return not re.search(r"\|\s*head\b|\|\s*tail\b|-m\s*\d|--max-count", cmd)
+    return not re.search(r"\|\s*head\b|\|\s*tail\b|\|\s*wc\b|-m\s*\d|--max-count", cmd)
 
 
 RULES = [
@@ -109,11 +109,20 @@ RULES = [
 
 
 def check(cmd):
-    # Multi-statement commands: check each simple segment for the cat rule,
-    # but run whole-string rules on the full command too.
-    for pattern, pred, reason in RULES:
-        if re.search(pattern, cmd) and (pred is None or pred(cmd)):
-            return reason
+    # Rules are anchored to the start of a statement, so split compound
+    # commands (&&, ||, ;, newlines) and check each segment — otherwise
+    # `cd src && cat main.py` slips through. Pipes stay inside a segment
+    # (piped output is being consumed, which is the mitigated case).
+    # Heredoc bodies are scripts, not statements: don't split them, or a
+    # literal line like `cat = 1` inside would be falsely flagged.
+    if "<<" in cmd:
+        segments = [cmd]
+    else:
+        segments = [s.strip() for s in re.split(r"&&|\|\||;|\n", cmd) if s.strip()] or [cmd]
+    for seg in segments:
+        for pattern, pred, reason in RULES:
+            if re.search(pattern, seg) and (pred is None or pred(seg)):
+                return reason
     return None
 
 
