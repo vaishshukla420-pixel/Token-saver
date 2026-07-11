@@ -1,0 +1,15 @@
+{
+  "name": "token-saver",
+  "description": "Marketplace for the Token Saver plugin — maximum output quality at minimum token cost.",
+  "owner": {
+    "name": "vaishshukla420-pixel",
+    "url": "https://github.com/vaishshukla420-pixel"
+  },
+  "plugins": [
+    {
+      "name": "token-saver",
+      "source": "./",
+      "description": "Cut Claude Code token usage dramatically without sacrificing output quality: guard hooks, cheap delegate agents, a session audit engine, handoffs, and an efficiency playbook."
+    }
+  ]
+}

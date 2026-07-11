@@ -1,0 +1,14 @@
+{
+  "name": "token-saver",
+  "displayName": "Token Saver",
+  "version": "1.0.0",
+  "description": "Cut Claude Code token usage dramatically without sacrificing output quality: waste-blocking guard hooks, cheap Haiku delegate agents, a transcript audit engine, session handoffs, and an on-demand efficiency playbook.",
+  "author": {
+    "name": "Token Saver contributors",
+    "url": "https://github.com/vaishshukla420-pixel/token-saver"
+  },
+  "homepage": "https://github.com/vaishshukla420-pixel/token-saver",
+  "repository": "https://github.com/vaishshukla420-pixel/token-saver",
+  "license": "MIT",
+  "keywords": ["tokens", "cost", "efficiency", "context", "optimization", "hooks", "agents"]
+}
