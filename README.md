@@ -15,7 +15,7 @@ never traded away — only waste is.
 ## Install
 
 ```
-/plugin marketplace add vaishshukla420-pixel/token-saver
+/plugin marketplace add Avishss/token-saver
 /plugin install token-saver@token-saver
 ```
 
